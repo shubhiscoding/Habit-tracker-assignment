@@ -1,0 +1,16 @@
+import jwt from 'jsonwebtoken';
+import { config } from '../config';
+
+interface TokenPayload {
+  userId: string;
+}
+
+export const generateToken = (userId: string): string => {
+  return jwt.sign({ userId }, config.jwtSecret, {
+    expiresIn: config.jwtExpiresIn,
+  });
+};
+
+export const verifyToken = (token: string): TokenPayload => {
+  return jwt.verify(token, config.jwtSecret) as TokenPayload;
+};
